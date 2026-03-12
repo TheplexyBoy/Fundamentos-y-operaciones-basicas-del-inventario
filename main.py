@@ -1,47 +1,36 @@
-#Declaration of variable
+#Welcome
 
-name = ""
+print("Hello user welcome to my software of inventory! :) \n")
 
-price = 0.0
+#Request user name
 
-amount = 0
+name_product = input("Enter product name: ")
 
-number = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+#Validate and request the product price
 
-print("Hello user welcome to my software of inventory! :)")
-print("""""")
-
-#User data
-
-#Name
-while True:
-    name = input("Enter your name: ")
-    if name in number:
-        print("Please enter a valid name (only letters).")
-    else:
-        break
-
-print("""""")
-
-#Price
 while True:
     try:
-        price = float(input("Enter the price: "))
+        price = float(input("Enter product price: "))
         break
     except ValueError:
-        print("Error: Enter a correct number. Try again.")
+        print("Error: Has to valid number for product price.")
+    
+#Validate and request product quantity
 
-print("""""")
-
-#Amount
 while True:
     try:
-        amount = int(input("Enter an amount: "))
+        quantity = int(input("Enter product quantity: "))
         break
     except ValueError:
-        print("Error: Enter a correct number. Try again.")
+        print("Error: Has to valid number whole for product quantity.")
 
-print("""""")
+#Calculate product total cost
+total_cost = price * quantity
 
-#Taks 2 - Entrance of data
+#Show result in console
+print("\n------- Inventory summary -------")
+print(f"Product: {name_product} | Price: {price} | Quantity: {quantity} | Total: {total_cost}")
 
+#This program register a product entering the name,
+#Price and quantity. After calculate the total multiplying,
+#the final price by quantity and show the console information.
